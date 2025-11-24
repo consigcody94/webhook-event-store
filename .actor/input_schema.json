@@ -1,0 +1,167 @@
+{
+  "title": "Webhook Event Store Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Operation Mode",
+      "type": "string",
+      "description": "Choose operation: capture webhooks, replay events, or query stored events",
+      "editor": "select",
+      "default": "capture",
+      "enum": ["capture", "replay", "query"],
+      "enumTitles": ["Capture Webhooks", "Replay Events", "Query Events"]
+    },
+    "captureConfig": {
+      "title": "Capture Configuration",
+      "type": "object",
+      "description": "Settings for webhook capture mode",
+      "editor": "json",
+      "default": {
+        "port": 3000,
+        "captureEndpoint": "/webhook",
+        "validateSignatures": false,
+        "signatureHeader": "X-Signature",
+        "signatureSecret": "",
+        "maxCaptureMinutes": 60,
+        "autoStop": true
+      },
+      "properties": {
+        "port": {
+          "type": "number",
+          "title": "Server Port",
+          "description": "Port to listen on for incoming webhooks"
+        },
+        "captureEndpoint": {
+          "type": "string",
+          "title": "Capture Endpoint Path",
+          "description": "URL path to receive webhooks (e.g., /webhook)"
+        },
+        "validateSignatures": {
+          "type": "boolean",
+          "title": "Validate Webhook Signatures",
+          "description": "Verify webhook signatures (e.g., Stripe, GitHub)"
+        },
+        "signatureHeader": {
+          "type": "string",
+          "title": "Signature Header Name",
+          "description": "HTTP header containing signature (e.g., X-Hub-Signature-256)"
+        },
+        "signatureSecret": {
+          "type": "string",
+          "title": "Webhook Secret",
+          "description": "Secret key for signature validation"
+        },
+        "maxCaptureMinutes": {
+          "type": "number",
+          "title": "Max Capture Duration (minutes)",
+          "description": "Maximum time to capture webhooks before auto-stopping"
+        },
+        "autoStop": {
+          "type": "boolean",
+          "title": "Auto-stop After Inactivity",
+          "description": "Stop capturing after 5 minutes of no webhooks"
+        }
+      }
+    },
+    "replayConfig": {
+      "title": "Replay Configuration",
+      "type": "object",
+      "description": "Settings for event replay mode",
+      "editor": "json",
+      "default": {
+        "targetUrl": "",
+        "replayAll": true,
+        "eventIds": [],
+        "filterByEventType": "",
+        "addReplayHeaders": true,
+        "delayBetweenRequests": 100
+      },
+      "properties": {
+        "targetUrl": {
+          "type": "string",
+          "title": "Target URL",
+          "description": "Destination endpoint to replay webhooks to"
+        },
+        "replayAll": {
+          "type": "boolean",
+          "title": "Replay All Events",
+          "description": "Replay all stored events or filter by criteria"
+        },
+        "eventIds": {
+          "type": "array",
+          "title": "Specific Event IDs",
+          "description": "List of event IDs to replay (if not replaying all)"
+        },
+        "filterByEventType": {
+          "type": "string",
+          "title": "Filter by Event Type",
+          "description": "Only replay events matching this type (optional)"
+        },
+        "addReplayHeaders": {
+          "type": "boolean",
+          "title": "Add Replay Headers",
+          "description": "Add X-Webhook-Replay: true header to replayed requests"
+        },
+        "delayBetweenRequests": {
+          "type": "number",
+          "title": "Delay Between Requests (ms)",
+          "description": "Milliseconds to wait between replays to avoid rate limits"
+        }
+      }
+    },
+    "queryConfig": {
+      "title": "Query Configuration",
+      "type": "object",
+      "description": "Settings for querying stored events",
+      "editor": "json",
+      "default": {
+        "filterByEventType": "",
+        "filterBySource": "",
+        "dateFrom": "",
+        "dateTo": "",
+        "limit": 100,
+        "includePayload": true
+      },
+      "properties": {
+        "filterByEventType": {
+          "type": "string",
+          "title": "Filter by Event Type",
+          "description": "Event type to filter (optional)"
+        },
+        "filterBySource": {
+          "type": "string",
+          "title": "Filter by Source IP",
+          "description": "Source IP address to filter (optional)"
+        },
+        "dateFrom": {
+          "type": "string",
+          "title": "Date From (ISO)",
+          "description": "Start date for query (ISO 8601 format, optional)"
+        },
+        "dateTo": {
+          "type": "string",
+          "title": "Date To (ISO)",
+          "description": "End date for query (ISO 8601 format, optional)"
+        },
+        "limit": {
+          "type": "number",
+          "title": "Result Limit",
+          "description": "Maximum number of events to return"
+        },
+        "includePayload": {
+          "type": "boolean",
+          "title": "Include Full Payload",
+          "description": "Include complete webhook payload in results"
+        }
+      }
+    },
+    "storageDatasetId": {
+      "title": "Storage Dataset ID",
+      "type": "string",
+      "description": "Apify dataset ID for storing/retrieving events (leave empty to create new)",
+      "editor": "textfield"
+    }
+  },
+  "required": ["mode"]
+}

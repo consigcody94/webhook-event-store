@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "webhook-event-store",
+  "title": "Webhook Event Store & Replay System",
+  "description": "Capture, store, inspect, and replay webhook events from any service. Perfect for debugging Stripe, GitHub, Shopify, or custom webhook integrations. Features event filtering, signature validation, replay to any endpoint, and audit logging.",
+  "version": "1.0.0",
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile",
+  "readme": "./README.md"
+}
